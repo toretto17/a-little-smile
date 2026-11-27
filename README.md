@@ -12,7 +12,9 @@ Open http://127.0.0.1:8900.
 
 ## Personalize
 
-Edit `content.js`. Questions are intentionally empty until Rahul supplies them. The site skips the quiz gracefully. The current notes and letter are draft copy, not claims about shared experiences. Each question has `text` and an `answers` array; every answer has `label` and `reaction`. Use at least two answers. Never put secrets or sensitive personal details in a public repository.
+Edit `content.js`. The first question includes a live counter from 4 September 2026 at 10 PM IST. More questions can be added to the array; an empty array skips the quiz gracefully. The current notes and letter are draft copy, not claims about shared experiences. Each question has `text` and an `answers` array; every answer has `label` and `reaction`. Ordinary questions can have multiple answers. Set `playfulNo: true`, `noLabel`, and a nonempty `taunts` array for a fleeing No button alongside the Yes answer. Mouse approaches and touch presses trigger escapes; after eight attempts No disappears. Reduced-motion users get stationary teasing. Never put secrets or sensitive personal details in a public repository.
+
+The timer derives elapsed time from the current device clock every second and refreshes when the tab becomes visible. It shows completed days plus hours, minutes and seconds; reloading does not reset it. The explicit IST offset makes the start instant consistent across time zones.
 
 ## Hosting
 
@@ -20,7 +22,7 @@ Enable GitHub Pages from branch `main`, folder `/`. Expected address: https://to
 
 ## Before the final share
 
-- Add Rahul's questions and answer reactions.
+- Add the remaining questions and answer reactions.
 - Replace draft notes with three specific appreciations and the final personal letter.
 - Optionally add a photo or voice note that is suitable for public hosting.
 - Test the full flow on a phone, including back, skip, replay, keyboard operation and reduced motion.

@@ -2,6 +2,8 @@
 const C = window.SMILE_CONTENT;
 const app = document.getElementById('app');
 let scene = 0, question = 0, history = [];
+let cleanups = [];
+function cleanupScene() { cleanups.forEach(cleanup => cleanup()); cleanups = []; }
 const stages = ['A tiny delivery', 'A little detour', 'Little notes', 'A little invitation', 'Your letter', 'Keep these'];
 function el(tag, text, className) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; }
 function button(label, action, primary = false) { const b = el('button', label, primary ? 'primary' : ''); b.type = 'button'; b.addEventListener('click', action); return b; }
@@ -9,7 +11,92 @@ function title(parent, eyebrow, heading, body) { parent.append(el('div', eyebrow
 function go(next) { history.push({scene, question}); scene = next; render(); }
 function next() { go(scene + 1); }
 function actions(parent, ...buttons) { const row = el('div', undefined, 'actions'); row.append(...buttons); parent.append(row); }
+// Always derive elapsed time from the clock; a suspended tab cannot lose seconds.
+function elapsedParts(start, now = Date.now()) {
+  const timestamp = Date.parse(start);
+  if (!Number.isFinite(timestamp)) return null;
+  const total = Math.max(0, Math.floor((now - timestamp) / 1000));
+  return { days: Math.floor(total / 86400), hours: Math.floor(total / 3600) % 24,
+    minutes: Math.floor(total / 60) % 60, seconds: total % 60 };
+}
+function addCounter(parent) {
+  if (!C.startedTalkingAt) return;
+  const counter = el('div', undefined, 'together-counter');
+  counter.setAttribute('role', 'timer');
+  counter.setAttribute('aria-live', 'off');
+  const values = {};
+  ['days', 'hours', 'minutes', 'seconds'].forEach(unit => {
+    const cell = el('div', undefined, 'counter-cell');
+    values[unit] = el('strong', '00');
+    cell.append(values[unit], el('span', unit)); counter.append(cell);
+  });
+  parent.append(el('p', 'Since our first hello ❤️', 'counter-caption'), counter);
+  const update = () => {
+    const parts = elapsedParts(C.startedTalkingAt);
+    if (!parts) { counter.hidden = true; return; }
+    Object.entries(parts).forEach(([unit, value]) => { values[unit].textContent = String(value).padStart(2, '0'); });
+  };
+  update();
+  const interval = setInterval(update, 1000);
+  document.addEventListener('visibilitychange', update);
+  cleanups.push(() => { clearInterval(interval); document.removeEventListener('visibilitychange', update); });
+}
+function addPlayfulNo(choices, yes, response, q) {
+  let attempts = 0, lastAttempt = -Infinity, lastPointer = null, finished = false;
+  const no = button(q.noLabel || 'No 🙄', event => { event.preventDefault(); if (event.detail === 0) escape(event); });
+  no.className = 'runaway-no';
+  choices.classList.add('playful-choices');
+  choices.append(no);
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function relocate(point) {
+    const area = choices.getBoundingClientRect();
+    const rect = no.getBoundingClientRect();
+    const yesRect = yes.getBoundingClientRect();
+    const maxX = Math.max(0, area.width - rect.width - 8);
+    const maxY = Math.max(0, area.height - rect.height - 8);
+    let best = { x: 4, y: maxY }, score = -Infinity;
+    // Keep the target inside its arena, clear of Yes, and away from the pointer.
+    for (let i = 0; i < 35; i++) {
+      const x = 4 + Math.random() * Math.max(0, maxX - 4);
+      const y = 4 + Math.random() * Math.max(0, maxY - 4);
+      const left = area.left + x, top = area.top + y;
+      if (left < yesRect.right + 14 && left + rect.width > yesRect.left - 14 && top < yesRect.bottom + 14 && top + rect.height > yesRect.top - 14) continue;
+      const distance = point ? Math.hypot(left + rect.width / 2 - point.x, top + rect.height / 2 - point.y) : Math.hypot(x, y);
+      if (distance > score) { best = { x, y }; score = distance; }
+    }
+    no.style.left = `${best.x}px`; no.style.top = `${best.y}px`;
+  }
+  function escape(event) {
+    if (finished || no.hidden) return;
+    if (event) event.preventDefault();
+    const now = performance.now();
+    if (now - lastAttempt < 450) return;
+    lastAttempt = now;
+    attempts++;
+    response.hidden = false;
+    response.textContent = q.taunts[Math.min(attempts - 1, q.taunts.length - 1)];
+    if (attempts >= q.taunts.length) {
+      no.hidden = true; yes.classList.add('yes-wins'); yes.focus({ preventScroll: true }); return;
+    }
+    if (!reducedMotion) relocate(event && Number.isFinite(event.clientX) ? { x: event.clientX, y: event.clientY } : lastPointer);
+  }
+  no.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') escape(event); });
+  no.addEventListener('pointerdown', escape);
+  choices.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'mouse' || no.hidden || finished) return;
+    // Ignore synthetic entry caused by moving a button under a stationary cursor.
+    if (lastPointer && Math.hypot(lastPointer.x - event.clientX, lastPointer.y - event.clientY) < 2) return;
+    lastPointer = { x: event.clientX, y: event.clientY };
+    const rect = no.getBoundingClientRect();
+    if (Math.hypot(event.clientX - rect.left - rect.width / 2, event.clientY - rect.top - rect.height / 2) < 90) escape(event);
+  });
+  const resize = () => { if (!no.hidden && attempts && !reducedMotion) relocate(lastPointer); };
+  window.addEventListener('resize', resize);
+  cleanups.push(() => window.removeEventListener('resize', resize));
+  yes.addEventListener('click', () => { finished = true; no.hidden = true; });
+}
 function render() {
+  cleanupScene();
   app.replaceChildren();
   document.getElementById('back').hidden = !history.length;
   document.getElementById('skip').hidden = scene >= 4;
@@ -24,11 +111,14 @@ function render() {
     title(wrap, 'Bas do minute, madam', 'A tiny detour to a smile.', C.questions.length ? 'A few questions from me. Every answer gets a little love.' : 'Your personal questions are coming soon. For now, the puppy has approved a direct route to the nice bits.');
     if (!C.questions.length) actions(wrap, button('Show me the nice bits', next, true));
     else {
-      const q = C.questions[question]; wrap.append(el('p', `${question + 1} of ${C.questions.length}`), el('h2', q.text));
+      const q = C.questions[question];
+      if (q.showCounter) addCounter(wrap);
+      wrap.append(el('p', `${question + 1} of ${C.questions.length}`), el('h2', q.text));
       const response = el('p', '', 'reaction'); response.setAttribute('role', 'status'); response.hidden = true;
       const choices = el('div', undefined, 'actions');
       const advance = button(question + 1 < C.questions.length ? 'Next little question' : 'Keep going', () => { if(question + 1 < C.questions.length) { history.push({scene, question}); question++; render(); } else next(); }, true); advance.hidden = true;
-      q.answers.forEach(a => choices.append(button(a.label, () => { response.textContent = a.reaction; response.hidden = false; advance.hidden = false; })));
+      q.answers.forEach(a => choices.append(button(a.label, () => { response.textContent = a.reaction; response.hidden = false; advance.hidden = false; }, q.playfulNo)));
+      if (q.playfulNo) addPlayfulNo(choices, choices.firstChild, response, q);
       wrap.append(choices, response, advance);
     }
   } else if (scene === 2) {

@@ -1,9 +1,25 @@
 // Edit this file to personalize the experience. No answers are collected or sent.
 window.SMILE_CONTENT = {
   name: 'Chittuu', from: 'Rahul',
-  // Questions are intentionally empty until Rahul provides them.
-  // Format: { text: 'Your question', answers: [{ label: 'Choice', reaction: 'Your reply' }] }
-  questions: [],
+  // Confirmed: 4 September 2026, approximately 10 PM India time.
+  startedTalkingAt: '2026-09-04T22:00:00+05:30',
+  questions: [{
+    showCounter: true,
+    text: 'It’s been this long since we started talking… I hope you love me a little more now, aur ab toh maan lo ki mera sense of humour tumse better hai! 😌😂',
+    playfulNo: true,
+    answers: [{ label: 'Haan baba, yes! 😂❤️', reaction: 'Finally! Itni si baat maan ne mein itna time? 😂 Love you, Chittuu. ❤️' }],
+    noLabel: 'No chance! 🙄',
+    taunts: [
+      'Arre, yeh button bhaag kyun raha hai? 😂',
+      'Pakad ke dikhao, madam! 😌',
+      'The puppy saw nothing. Absolutely nothing. 🐶',
+      'It has places to be, apparently. 😂',
+      'Bas thoda sa aur cardio! 🏃',
+      'This button takes its escape plan very seriously. 😏',
+      'Okay, it is getting tired now… 😂',
+      'Bas, No ne haar maan li. Ab aapki baari! 😌❤️'
+    ]
+  }],
   appreciations: [
     { title: 'A little confession', text: 'Making this for you has been a pretty lovely part of my day.' },
     { title: 'Bas aise hi', text: 'Special occasion ka wait kyun? A little extra love can turn up on an ordinary day too.' },
