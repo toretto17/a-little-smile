@@ -82,6 +82,10 @@ window.SMILE_CONTENT = {
   },
   finale: {
     button: 'One last thing, Chittuu… 💌',
+    prompt: 'Bas, almost done, madam ji…',
+    thanks: 'Thank you, Rahul',
+    welcome: 'Always welcome, Chittuuu. 🌷',
+    closingHint: 'Reload this page to start again, or close it whenever you’re ready.',
     title: 'Dear Chittuu,',
     // Lightly polished wording; the supplied song stanzas are unchanged.
     message: [

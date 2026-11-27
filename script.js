@@ -306,11 +306,18 @@ function render() {
     document.getElementById('navigation').hidden = true;
     wrap.classList.add('photo-chapter');
     wrap.append(el('h1', 'A whole gallery, just for you.'));
-    cleanups.push(window.SmileGallery.show(wrap, C.gallery, () => {
-      const finaleAction = el('div', undefined, 'actions finale-actions');
-      finaleAction.append(button(C.finale.button, () => go(10), true));
-      wrap.append(finaleAction);
-    }));
+    cleanups.push(window.SmileGallery.show(wrap, C.gallery, () => go(11)));
+  } else if (scene === 11) {
+    document.getElementById('navigation').hidden = true;
+    wrap.classList.add('end-screen');
+    wrap.append(el('h1', C.finale.prompt));
+    const finaleAction = el('div', undefined, 'actions finale-actions');
+    finaleAction.append(button(C.finale.button, () => go(10), true));
+    wrap.append(finaleAction);
+  } else if (scene === 12) {
+    document.getElementById('navigation').hidden = true;
+    wrap.classList.add('end-screen');
+    wrap.append(el('h1', C.finale.welcome), el('p', C.finale.closingHint, 'closing-hint'));
   } else if (scene === 10) {
     document.getElementById('navigation').hidden = true;
     wrap.classList.add('finale-chapter');
@@ -335,7 +342,10 @@ function render() {
       letter.append(el('p', 'Your message will go here.', 'finale-placeholder'));
     }
     const bunny = el('div', '🐰 🌷', 'finale-bunny'); bunny.setAttribute('aria-hidden', 'true');
-    letter.append(bunny); wrap.append(flowers, letter);
+    letter.append(bunny);
+    const thankYou = el('div', undefined, 'actions finale-actions');
+    thankYou.append(button(C.finale.thanks, () => go(12), true));
+    wrap.append(flowers, letter, thankYou);
   }
   app.append(wrap); const heading = app.querySelector('h1'); heading.tabIndex=-1; heading.focus({preventScroll:true}); window.scrollTo(0,0);
 }
