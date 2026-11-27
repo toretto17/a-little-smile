@@ -20,6 +20,17 @@ The timer derives elapsed time from the current device clock every second and re
 
 Enable GitHub Pages from branch `main`, folder `/`. Expected address: https://toretto17.github.io/a-little-smile/ (verify the returned Pages URL; account custom domains can change this). This is static hosting: the laptop can be off. No service promises perpetual uptime. Future pushes to main update the site at the same URL. `noindex` and robots.txt discourage indexing; they do not restrict access.
 
+## Final question audio
+
+After question 3, **Last question** reveals question 4 and starts its announcement in the same click. The admission answer plays the seven-crore celebration and shows a stylized rupee-note shower; the alternate answer plays a short song excerpt and keeps the options available. Mute/replay controls and playback-error text keep the quiz usable if a browser blocks sound. Only one cue plays at a time; leaving the scene stops it. Reduced-motion users see the prize card without falling notes.
+
+Sources (downloaded 27 November 2026; community-uploaded clips, not verified official masters):
+- Announcement, 5.47 seconds: https://www.myinstants.com/en/instant/kbc-question-60314/
+- Celebration, 3.13 seconds: https://www.myinstants.com/en/instant/7-crore-kbc-37552/
+- Song cue, 5.09-second ringtone: https://ring2mob.com/tune-mere-jana-ringtones-2 (`Tune mere jana (5s)`).
+
+Audio is stored locally in `assets/audio/` so playback does not depend on a third-party soundboard being online. Source availability and MP3 validity were checked; listening and mobile-browser playback still need a manual check. The source pages do not establish ownership or licensing rights.
+
 ## Before the final share
 
 - Add the remaining questions and answer reactions.

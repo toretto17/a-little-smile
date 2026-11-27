@@ -61,6 +61,80 @@ function celebrateYes(response, q, answer) {
   const removeTimer = setTimeout(() => burst.remove(), 2200);
   cleanups.push(() => { clearTimeout(removeTimer); burst.remove(); });
 }
+let quizSoundMuted = false;
+function addFinalAudio(parent, cues) {
+  const audio = el('audio');
+  audio.preload = 'auto';
+  audio.volume = 0.8;
+  audio.muted = quizSoundMuted;
+  const controls = el('div', undefined, 'quiz-audio-controls');
+  const status = el('span', '', 'audio-status');
+  status.setAttribute('role', 'status');
+  let currentCue = 'intro', generation = 0, disposed = false;
+  const replay = button('Replay sound', () => play(currentCue));
+  const mute = button(quizSoundMuted ? 'Unmute sound' : 'Mute sound', () => {
+    quizSoundMuted = !quizSoundMuted;
+    audio.muted = quizSoundMuted;
+    mute.textContent = quizSoundMuted ? 'Unmute sound' : 'Mute sound';
+    mute.setAttribute('aria-pressed', String(quizSoundMuted));
+  });
+  mute.setAttribute('aria-pressed', String(quizSoundMuted));
+  controls.append(mute, replay, status);
+  parent.append(audio, controls);
+  function play(key) {
+    if (disposed) return;
+    const cue = cues[key];
+    if (!cue) return;
+    currentCue = key;
+    const request = ++generation;
+    audio.pause();
+    audio.src = cue.src;
+    audio.currentTime = 0;
+    status.textContent = 'Loading sound…';
+    try {
+      // Invoked within the Last question or answer click, preserving activation.
+      const promise = audio.play();
+      if (promise && typeof promise.then === 'function') promise.then(() => {
+        if (!disposed && request === generation) status.textContent = cue.label;
+      }).catch(() => {
+        if (!disposed && request === generation) status.textContent = 'Sound didn’t play. Tap Replay sound to try again.';
+      });
+    } catch (_) {
+      if (!disposed) status.textContent = 'Sound didn’t play. Tap Replay sound to try again.';
+    }
+  }
+  audio.addEventListener('ended', () => { if (!disposed) status.textContent = 'Tap Replay sound to hear it again.'; });
+  audio.addEventListener('error', () => { if (!disposed) status.textContent = 'Sound unavailable. You can still play the quiz.'; });
+  const pauseWhenHidden = () => { if (document.hidden) audio.pause(); };
+  document.addEventListener('visibilitychange', pauseWhenHidden);
+  cleanups.push(() => {
+    disposed = true; generation++;
+    audio.pause(); audio.removeAttribute('src'); audio.load();
+    document.removeEventListener('visibilitychange', pauseWhenHidden);
+  });
+  return { play };
+}
+function celebrateRupees(response, answer) {
+  response.replaceChildren(el('div', 'Computer ji… lock kiya jaaye! 🎉', 'eyebrow'),
+    el('h2', '₹7,00,00,000', 'prize-amount'), el('p', answer.reaction));
+  response.className = 'reaction quiz-winner';
+  response.hidden = false;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const rain = el('div', undefined, 'rupee-rain');
+  rain.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 32; i++) {
+    const note = el('span', i % 2 ? '₹500' : '₹200', 'rupee-note');
+    note.style.setProperty('--left', `${(i * 37) % 100}%`);
+    note.style.setProperty('--delay', `${i % 8 * 120}ms`);
+    note.style.setProperty('--duration', `${2.6 + i % 5 * 0.3}s`);
+    note.style.setProperty('--drift', `${i % 2 ? 65 : -65}px`);
+    note.style.setProperty('--spin', `${i % 2 ? 350 : -350}deg`);
+    rain.append(note);
+  }
+  document.body.append(rain);
+  const removeTimer = setTimeout(() => rain.remove(), 5200);
+  cleanups.push(() => { clearTimeout(removeTimer); rain.remove(); });
+}
 function addPlayfulNo(choices, yes, response, q) {
   let attempts = 0, lastAttempt = -Infinity, lastPointer = null, finished = false;
   const no = button(q.noLabel || 'No 🙄', event => { event.preventDefault(); escape(event); });
@@ -140,12 +214,18 @@ function render() {
     if (!C.questions.length) actions(wrap, button('Show me the nice bits', next, true));
     else {
       const q = C.questions[question];
+      if (q.finalRound) {
+        wrap.classList.add('final-round');
+        wrap.querySelector('h1').textContent = 'Saat crore ka sawaal. 🎤';
+      }
       if (q.showCounter) addCounter(wrap);
       wrap.append(el('p', `${question + 1} of ${C.questions.length}`), el('h2', q.text));
       if (q.subtext) wrap.append(el('p', q.subtext, 'question-subtext'));
       const response = el('div', '', 'reaction'); response.setAttribute('role', 'status'); response.hidden = true;
       const choices = el('div', undefined, 'actions');
-      const advance = button(question + 1 < C.questions.length ? 'Next little question' : 'Keep going', () => { if(question + 1 < C.questions.length) { history.push({scene, question}); question++; render(); } else next(); }, true); advance.hidden = true;
+      const advance = button(C.questions[question + 1]?.finalRound ? 'Last question 🎤' : question + 1 < C.questions.length ? 'Next little question' : 'Keep going', () => { if(question + 1 < C.questions.length) { history.push({scene, question}); question++; render(); } else next(); }, true); advance.hidden = true;
+      const finalAudio = q.finalRound ? addFinalAudio(wrap, q.audio) : null;
+      let wonFinal = false;
       if (q.stationaryChoices) choices.classList.add('stationary-choices');
       let followUpTimer = null;
       const cancelFollowUp = () => {
@@ -157,6 +237,22 @@ function render() {
         let reactionIndex = 0;
         choices.append(button(a.label, () => {
         cancelFollowUp();
+        if (q.finalRound) {
+          if (wonFinal) return;
+          if (a.winner) {
+            wonFinal = true;
+            finalAudio.play('win');
+            choices.hidden = true;
+            celebrateRupees(response, a);
+            advance.textContent = 'A little something after your big win';
+            advance.hidden = false;
+          } else {
+            finalAudio.play('alternate');
+            response.textContent = a.reaction;
+            response.hidden = false;
+          }
+          return;
+        }
         if (a.stayOnQuestion) {
           response.textContent = a.reactions[reactionIndex % a.reactions.length];
           reactionIndex++;
@@ -180,6 +276,7 @@ function render() {
       });
       if (q.playfulNo) addPlayfulNo(choices, choices.firstChild, response, q);
       wrap.append(choices, response, advance);
+      if (finalAudio) finalAudio.play('intro');
     }
   } else if (scene === 2) {
     title(wrap, 'Three small notes', 'A little extra love.', 'Tap a card. There is something waiting on the other side.');

@@ -6,3 +6,17 @@
 .stationary-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px;margin:25px auto}.stationary-choices button{width:100%;min-height:64px;font-size:clamp(14px,3.4vw,17px);padding:12px 10px;line-height:1.4}.stationary-choices button:hover{transform:none}.question-subtext{font-style:italic;color:#785d73}
 
 .reaction .answer-followup{margin:16px auto 0;padding-top:14px;border-top:1px solid #d7b5c2}
+
+/* Last question: the same quiz, with a short game-show finish. */
+.final-round h2{font-size:clamp(28px,5vw,42px);letter-spacing:-.025em}
+.quiz-audio-controls{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:22px auto 12px;max-width:600px}
+.quiz-audio-controls button{padding:8px 14px;font-size:14px}
+.audio-status{display:block;flex-basis:100%;font-size:14px;color:#785d73;min-height:24px}
+.quiz-winner{background:linear-gradient(135deg,#fff8d9,#fff0cd);border:1px solid #dfbf66;border-radius:24px;padding:30px 18px;margin:25px auto;max-width:640px}
+.final-round .prize-amount{font:clamp(34px,7vw,64px)/1.15 Georgia,serif;color:#795716;margin:22px 0;font-variant-numeric:tabular-nums}
+.quiz-winner .eyebrow{color:#795716;font-size:12px;letter-spacing:.1em}
+.rupee-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
+.rupee-note{position:absolute;top:-80px;left:var(--left);display:grid;place-items:center;width:68px;height:34px;border:2px solid #68826a;border-radius:4px;outline:3px solid #dbe9d6;outline-offset:-6px;background:#dbe9d6;color:#345238;font:bold 16px Georgia,serif;box-shadow:0 3px 10px #0002;animation:rupee-fall var(--duration) linear var(--delay) both}
+.rupee-note:nth-child(even){background:#f5d6a4;outline-color:#f5d6a4;border-color:#b78d4a;color:#775123}
+@keyframes rupee-fall{0%{transform:translate3d(0,-50px,0) rotate(0deg);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate3d(var(--drift),calc(100svh + 180px),0) rotate(var(--spin));opacity:0}}
+@media(prefers-reduced-motion:reduce){.rupee-rain{display:none}.rupee-note{animation:none}}

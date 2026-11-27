@@ -45,6 +45,20 @@ window.SMILE_CONTENT = {
       { label: 'Pehle tumhari taang kheenchungi 😂', reaction: 'Haan, woh toh expected tha. Tum yeh mauka thodi chhodogi! 😂',
         followUp: 'Taang kheenchne ke baad hug toh milega na? 🙄🤗', followUpDelay: 8000 }
     ]
+  }, {
+    text: 'Do you think you sometimes give savage or rude replies? 👀',
+    subtext: 'I know it’s usually because you’re feeling irritated… but sach batao, kabhi-kabhi toh hota hai na? 😏',
+    stationaryChoices: true,
+    finalRound: true,
+    audio: {
+      intro: { src: 'assets/audio/kbc-question.mp3', label: 'Last-question announcement' },
+      win: { src: 'assets/audio/7-crore-kbc.mp3', label: '7 crore celebration' },
+      alternate: { src: 'assets/audio/tune-mere-jaana-short.mp3', label: 'The dramatic reply' }
+    },
+    answers: [
+      { label: 'Meee toh detiii huuuu 😌', winner: true, reaction: 'Honesty ke liye poore saat crore! Chittuu wins the quiz! 🎉' },
+      { label: 'Chal bc… 😂', alternateAudio: true, reaction: 'Achha ji… ab toh background mein gaana bajega. 😂' }
+    ]
   }],
   appreciations: [
     { title: 'A little confession', text: 'Making this for you has been a pretty lovely part of my day.' },
