@@ -53,10 +53,10 @@ window.SMILE_CONTENT = {
     audio: {
       intro: { src: 'assets/audio/kbc-question.mp3', label: 'Last-question announcement' },
       win: { src: 'assets/audio/7-crore-kbc.mp3', label: '7 crore celebration' },
-      alternate: { src: 'assets/audio/tune-mere-jaana-short.mp3', label: 'The dramatic reply' }
+      alternate: { src: 'assets/audio/tune-mere-jaana-male.m4a', label: 'The dramatic reply' }
     },
     answers: [
-      { label: 'Meee toh detiii huuuu 😌', winner: true, reaction: 'Honesty ke liye poore saat crore! Chittuu wins the quiz! 🎉' },
+      { label: 'Meee toh detiii huuuu 😌', winner: true, reaction: 'Honesty ke liye aap jeette hain mera dher saara pyaar! ❤️', winTitle: 'Congrats Chittuuuu, you won! 🎉' },
       { label: 'Chal bc… 😂', alternateAudio: true, reaction: 'Achha ji… ab toh background mein gaana bajega. 😂' }
     ]
   }],

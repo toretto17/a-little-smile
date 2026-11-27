@@ -22,12 +22,12 @@ Enable GitHub Pages from branch `main`, folder `/`. Expected address: https://to
 
 ## Final question audio
 
-After question 3, **Last question** reveals question 4 and starts its announcement in the same click. The heading is “Last question for the day”. The admission answer plays the seven-crore celebration, shows a stylized rupee-note shower, and hides answer/navigation buttons for a clean winning screen; the alternate answer plays a short song excerpt and keeps the options available. Audio starts from question/answer clicks with no visible sound buttons, player, or playback labels; if blocked, the quiz still works. The top brand/header and bottom scene label are omitted. Only one cue plays at a time; leaving the scene stops it. Reduced-motion users see the prize card without falling notes.
+After question 3, **Last question** reveals question 4 and starts its announcement in the same click. The heading is “Last question for the day”. The admission answer plays the seven-crore celebration, shows the congratulations/love message with a stylized rupee-symbol note shower and no numeric prize amount, and hides answer/navigation buttons for a clean winning screen; the alternate answer plays a short song excerpt and keeps the options available. Audio starts from question/answer clicks with no visible sound buttons, player, or playback labels; if blocked, the quiz still works. The top brand/header and bottom scene label are omitted. Only one cue plays at a time; leaving the scene stops it. Reduced-motion users see the prize card without falling notes.
 
 Sources (downloaded 27 November 2026; community-uploaded clips, not verified official masters):
 - Announcement, 5.47 seconds: https://www.myinstants.com/en/instant/kbc-question-60314/
 - Celebration, 3.13 seconds: https://www.myinstants.com/en/instant/7-crore-kbc-37552/
-- Song cue, 5.09-second ringtone: https://ring2mob.com/tune-mere-jana-ringtones-2 (`Tune mere jana (5s)`).
+- Song cue: a 10.05-second excerpt (17.05–27.10 seconds) from https://ring2mob.com/tune-mere-jana-ringtone-ME, attributed/tagged there to Gajendra Verma. This replaces the unidentified five-second ringtone. The original song/artist is cross-referenced at https://www.youtube.com/watch?v=yecsqyq9O8Q . The excerpt was located with an approximate local speech transcription and given a short fade at each edge; singer identity is based on source attribution, not biometric verification.
 
 Audio is stored locally in `assets/audio/` so playback does not depend on a third-party soundboard being online. Source availability and MP3 validity were checked; listening and mobile-browser playback still need a manual check. The source pages do not establish ownership or licensing rights.
 

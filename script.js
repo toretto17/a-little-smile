@@ -89,15 +89,14 @@ function addFinalAudio(parent, cues) {
   return { play };
 }
 function celebrateRupees(response, answer) {
-  response.replaceChildren(el('div', 'Computer ji… lock kiya jaaye! 🎉', 'eyebrow'),
-    el('h2', '₹7,00,00,000', 'prize-amount'), el('p', answer.reaction));
+  response.replaceChildren(el('h2', answer.winTitle, 'win-title'), el('p', answer.reaction));
   response.className = 'reaction quiz-winner';
   response.hidden = false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const rain = el('div', undefined, 'rupee-rain');
   rain.setAttribute('aria-hidden', 'true');
   for (let i = 0; i < 32; i++) {
-    const note = el('span', i % 2 ? '₹500' : '₹200', 'rupee-note');
+    const note = el('span', '₹', 'rupee-note');
     note.style.setProperty('--left', `${(i * 37) % 100}%`);
     note.style.setProperty('--delay', `${i % 8 * 120}ms`);
     note.style.setProperty('--duration', `${2.6 + i % 5 * 0.3}s`);

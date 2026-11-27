@@ -13,7 +13,7 @@
 
 
 .quiz-winner{background:linear-gradient(135deg,#fff8d9,#fff0cd);border:1px solid #dfbf66;border-radius:24px;padding:30px 18px;margin:25px auto;max-width:640px}
-.final-round .prize-amount{font:clamp(34px,7vw,64px)/1.15 Georgia,serif;color:#795716;margin:22px 0;font-variant-numeric:tabular-nums}
+.final-round .win-title{font:clamp(30px,6vw,48px)/1.2 Georgia,serif;color:#795716;margin:15px 0}
 .quiz-winner .eyebrow{color:#795716;font-size:12px;letter-spacing:.1em}
 .rupee-rain{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:20}
 .rupee-note{position:absolute;top:-80px;left:var(--left);display:grid;place-items:center;width:68px;height:34px;border:2px solid #68826a;border-radius:4px;outline:3px solid #dbe9d6;outline-offset:-6px;background:#dbe9d6;color:#345238;font:bold 16px Georgia,serif;box-shadow:0 3px 10px #0002;animation:rupee-fall var(--duration) linear var(--delay) both}
