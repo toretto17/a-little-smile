@@ -42,21 +42,15 @@ function addCounter(parent) {
   cleanups.push(() => { clearInterval(interval); document.removeEventListener('visibilitychange', update); });
 }
 function celebrateYes(response, q, answer) {
-  response.replaceChildren();
-  response.className = 'reaction love-reveal';
+  response.replaceChildren(el('span', answer.reaction));
+  response.className = 'reaction heart-reaction';
   response.hidden = false;
-  const heart = el('div', '♥', 'love-heart');
-  heart.setAttribute('aria-hidden', 'true');
-  response.append(heart, el('div', 'Okay, my heart just did a little happy dance.', 'eyebrow'),
-    el('h2', q.yesTitle || `You + me, ${C.name}. ❤️`),
-    el('p', answer.reaction),
-    el('p', 'Aur haan… making you smile is still my favourite part. ❤️', 'love-postscript'));
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const burst = el('div', undefined, 'heart-burst');
   burst.setAttribute('aria-hidden', 'true');
-  for (let i = 0; i < 24; i++) {
+  for (let i = 0; i < 16; i++) {
     const particle = el('span', i % 3 === 0 ? '♡' : '♥', 'heart-particle');
-    const angle = i * Math.PI * 2 / 24;
+    const angle = i * Math.PI * 2 / 16;
     particle.style.setProperty('--x', `${Math.cos(angle) * (110 + i % 4 * 35)}px`);
     particle.style.setProperty('--y', `${Math.sin(angle) * (100 + i % 5 * 25) - 90}px`);
     particle.style.setProperty('--delay', `${i % 6 * 45}ms`);
@@ -106,7 +100,6 @@ function addPlayfulNo(choices, yes, response, q) {
     response.textContent = q.taunts[(attempts - 1) % q.taunts.length];
     if (!reducedMotion) relocate(event && Number.isFinite(event.clientX) ? { x: event.clientX, y: event.clientY } : lastPointer);
   }
-  no.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') escape(event); });
   no.addEventListener('pointerdown', escape);
   choices.addEventListener('pointermove', event => {
     if (event.pointerType !== 'mouse' || no.hidden || finished) return;
@@ -114,20 +107,21 @@ function addPlayfulNo(choices, yes, response, q) {
     if (lastPointer && Math.hypot(lastPointer.x - event.clientX, lastPointer.y - event.clientY) < 2) return;
     lastPointer = { x: event.clientX, y: event.clientY };
     const rect = no.getBoundingClientRect();
-    if (Math.hypot(event.clientX - rect.left - rect.width / 2, event.clientY - rect.top - rect.height / 2) < 90) escape(event);
+    const dx = Math.max(rect.left - event.clientX, 0, event.clientX - rect.right);
+    const dy = Math.max(rect.top - event.clientY, 0, event.clientY - rect.bottom);
+    if (Math.hypot(dx, dy) < 32) escape(event);
   });
-  const resize = () => { if (!no.hidden && attempts && !reducedMotion) relocate(lastPointer); };
-  // Keep floating for as long as this question is open. Only Yes stops it.
-  const floatTimer = reducedMotion ? null : setInterval(() => {
-    if (!finished && !no.hidden) relocate(lastPointer);
-  }, 1400);
-  cleanups.push(() => { if (floatTimer !== null) clearInterval(floatTimer); });
+  // No timer or hover-entry handler: scrolling must not trigger the trick.
+  const resize = () => {
+    if (no.hidden || !attempts) return;
+    const area = choices.getBoundingClientRect();
+    const rect = no.getBoundingClientRect();
+    no.style.left = `${Math.max(4, Math.min(parseFloat(no.style.left) || 4, area.width - rect.width - 8))}px`;
+    no.style.top = `${Math.max(4, Math.min(parseFloat(no.style.top) || 4, area.height - rect.height - 8))}px`;
+  };
   window.addEventListener('resize', resize);
   cleanups.push(() => window.removeEventListener('resize', resize));
-  yes.addEventListener('click', () => {
-    finished = true; no.hidden = true;
-    if (floatTimer !== null) clearInterval(floatTimer);
-  });
+  yes.addEventListener('click', () => { finished = true; no.hidden = true; });
 }
 function render() {
   cleanupScene();
@@ -155,7 +149,6 @@ function render() {
         if (q.playfulNo) {
           choices.hidden = true;
           celebrateYes(response, q, a);
-          advance.textContent = question + 1 < C.questions.length ? 'One more little question ❤️' : 'There is more love waiting ❤️';
         } else {
           response.textContent = a.reaction; response.hidden = false;
         }

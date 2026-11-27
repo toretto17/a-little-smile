@@ -7,7 +7,6 @@ window.SMILE_CONTENT = {
     showCounter: true,
     text: 'It’s been this long since we started talking… I hope you love me a little more now, aur ab toh maan lo ki mera sense of humour tumse better hai! 😌😂',
     playfulNo: true,
-    yesTitle: 'A little more love. A lot more us. ❤️',
     answers: [{ label: 'Haan baba, yes! 😂❤️', reaction: 'Finally! Itni si baat maan ne mein itna time? 😂 Love you, Chittuu. ❤️' }],
     noLabel: 'No chance! 🙄',
     taunts: [
