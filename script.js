@@ -286,7 +286,7 @@ function render() {
     wrap.classList.add('chapter-teaser');
     wrap.append(el('div', '✦', 'chapter-sparkle'), el('h1', C.gallery.teaser));
     actions(wrap, button(C.gallery.invitation, () => {
-      if (!C.gallery.photos.length || !C.gallery.audioSrc) {
+      if (!C.gallery.photos.length || (!C.gallery.audioSrc && !C.gallery.youtube)) {
         if (!wrap.querySelector('p')) wrap.append(el('p', 'The photos and music will be added here.'));
         return;
       }
@@ -307,7 +307,9 @@ function render() {
     document.getElementById('navigation').hidden = true;
     wrap.classList.add('photo-chapter');
     wrap.append(el('h1', 'A whole gallery, just for you.'));
-    cleanups.push(window.SmileGallery.show(wrap, C.gallery, () => go(2)));
+    cleanups.push(window.SmileGallery.show(wrap, C.gallery, () => {
+      actions(wrap, button('A few little notes for you', () => go(2), true));
+    }));
   } else if (scene === 2) {
     title(wrap, 'Three small notes', 'A little extra love.', 'Tap a card. There is something waiting on the other side.');
     const cards = el('div', undefined, 'cards'); C.appreciations.forEach(item => { const b = button('', () => { const open = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!open)); b.lastChild.hidden = open; }); b.className = 'card'; b.setAttribute('aria-expanded','false'); const detail = el('p',item.text); detail.hidden = true; b.append(el('span',item.title),el('small','Tap to open'),detail); cards.append(b); }); wrap.append(cards); actions(wrap, button('There is a little more', next, true));

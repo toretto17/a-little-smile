@@ -1,6 +1,6 @@
 # A little smile
 
-A just-because surprise for Chittuu, from Rahul. English and Hinglish, built for phones and desktop. No birthday theme, frameworks, build step, trackers, answer collection, or backend.
+A just-because surprise for Chittuu, from Rahul. English and Hinglish, built for phones and desktop. No birthday theme, frameworks, build step, custom analytics, answer collection, or backend. Gallery music uses the official YouTube embedded player.
 
 ## Preview
 
@@ -43,10 +43,10 @@ Audio is stored locally in `assets/audio/` so playback does not depend on a thir
 
 Puppy imagery reused from https://github.com/toretto17/birthday-surprise. Its README attributes puppy photographs to Haberdoedas on Unsplash: https://unsplash.com/photos/a-cute-golden-retriever-puppy-looking-up-AAwWi6ZB6-I and https://unsplash.com/photos/close-up-of-a-golden-retriever-puppy-looking-up-PfF3_rH3AaI . Original source documentation contains differing historical crop descriptions; retained images are the existing repo assets.
 
-## Gallery chapter (prepared locally, waiting for supplied media)
+## Gallery chapter
 
-After the win audio ends and the note shower finishes, the journey opens “Picture abhi baaki hai, meri Chittuuu…” with “Aage badhein?”. That click prepares audio, followed by a 4.5-second memory card and a 3.5-second dedication before the photo sequence. Add the supplied photos in order and the supplied music clip under `gallery` in `content.js`; no personal photos or gallery music have been supplied yet. The public v10 site remains unchanged while this chapter is incomplete.
+After the win audio ends and the note shower finishes, the journey opens “Picture abhi baaki hai, meri Chittuuu…” with “Aage badhein?”. The five supplied photos appear in upload order after the memory and dedication pages. Each arrives after 4.5 seconds and remains in a growing scrapbook. At the end, all five remain visible and a button opens the appreciation notes. Whole photos use `object-fit: contain`; a blurred duplicate fills their backgrounds. Photo metadata is removed and the originals are unchanged. Reveal scrolling stops if the visitor starts scrolling the collection herself; reduced-motion users do not get reveal scrolling or entry animations.
 
-Photos use `object-fit: contain`, with a blurred copy filling the backdrop. Slides hold for 4.5 seconds each, pause while the tab is hidden, and continue into the appreciation cards when complete. The uploaded music clip plays during the photos and loops only when needed to cover a longer gallery. Audio starts after the messages using a context activated by the Aage button. An empty-media guard prevents the unconfigured gallery from opening. All timers and audio resources are cleaned up on navigation.
+Music uses the official *Alfaaz* release, Hamza Malik & Zain Zohaib: https://www.youtube.com/watch?v=Vug4YLiIsaU . Its embedded player remains visible below the photos. Playback seeks to 48.52 seconds, based on synchronized timing metadata from https://lrclib.net/api/get?artist_name=Hamza%20Malik&track_name=Alfaaz . The 22.5-second sequence starts when music playback starts, pauses on buffering/pausing or a hidden tab, and stops/destroys the player at the end. Autoplay can require tapping the visible player on a phone; if the player fails entirely, the photos remain available with an official-song link. Actual player availability and playback need a mobile-browser check.
 
-Requested music identified as *Alfaaz*, Hamza Malik & Zain Zohaib. Official visualiser reference: https://www.youtube.com/watch?v=cQq6iLF66Gc . Use a supplied audio clip for a clean photo-only presentation, or an official embedded player; do not import an unprovided extended song excerpt.
+Only the opening lyric line quoted by Rahul is displayed. Additional on-screen lyrics are pending his supplied text; add those with relative `atSeconds` timing under `gallery.lyrics`. Lyrics use the player's actual song position, rather than the slide count, when official playback is active. No extended song audio is copied into the repository. A supplied audio file can later replace the official player by setting `gallery.audioSrc`; the existing Web Audio path prepares from the Aage click and plays during the collection.

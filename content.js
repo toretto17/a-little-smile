@@ -61,10 +61,19 @@ window.SMILE_CONTENT = {
     ]
   }],
   gallery: {
-    // Add the supplied photos in display order, then the supplied audio clip.
+    // Supplied photos in upload order; music uses the official embedded release.
     // Photo shape: { src: 'assets/gallery/photo-01.jpg', alt: 'Description', caption: '' }
-    photos: [],
+    photos: [
+      { src: 'assets/gallery/photo-01.jpg', alt: 'A warm portrait by the window' },
+      { src: 'assets/gallery/photo-02.jpg', alt: 'A smile beneath colourful lights' },
+      { src: 'assets/gallery/photo-03.jpg', alt: 'A full-length portrait with a bright smile' },
+      { src: 'assets/gallery/photo-04.jpg', alt: 'A smiling moment from a video call together' },
+      { src: 'assets/gallery/photo-05.jpg', alt: 'A candid smile against the evening sky' }
+    ],
     audioSrc: null,
+    youtube: { videoId: 'Vug4YLiIsaU', startSeconds: 48.52 },
+    // Additional lyric text must be supplied by Rahul before adding it here.
+    lyrics: [{ atSeconds: 0, text: 'Unki tareef mein kahein kya…' }],
     songTitle: 'Alfaaz — Hamza Malik & Zain Zohaib',
     secondsPerPhoto: 4.5,
     teaser: 'Picture abhi baaki hai, meri Chittuuu…',
