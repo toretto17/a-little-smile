@@ -12,7 +12,7 @@ Open http://127.0.0.1:8900.
 
 ## Personalize
 
-Edit `content.js`. Question 3 offers a hug or playful teasing. Teasing shows an immediate reply, then adds a follow-up after eight seconds. Changing answers or leaving the question cancels the pending message. The second question is a teddy-bear cuddle question with stationary choices. Repeated No clicks cycle through playful messages without advancing; Yes shows the agreed reply and unlocks Continue. The first question includes a live counter from 4 September 2026 at 10 PM IST. More questions can be added to the array; an empty array skips the quiz gracefully. The current notes and letter are draft copy, not claims about shared experiences. Each question has `text` and an `answers` array; every answer has `label` and `reaction`. Ordinary questions can have multiple answers. Set `playfulNo: true`, `noLabel`, and a nonempty `taunts` array for a fleeing No button alongside the Yes answer. The two choices begin side by side. Choosing Yes shows the original reply with a brief heart burst, omitted for reduced motion. No stays still until the mouse comes within 32 pixels or a touch/press occurs; it never moves automatically or in response to scrolling. Taunts repeat in a loop; there is no attempt limit. Only Yes reveals the next-step button. Reduced-motion users get stationary teasing. Never put secrets or sensitive personal details in a public repository.
+Edit `content.js`. Question 3 offers a hug or playful teasing. Teasing shows an immediate reply, then adds a follow-up after eight seconds. Changing answers or leaving the question cancels the pending message. The second question is a teddy-bear cuddle question with stationary choices. Repeated No clicks cycle through playful messages without advancing; Yes shows the agreed reply and unlocks Continue. The first question includes a live counter from 4 September 2026 at 10 PM IST. More questions can be added to the array; an empty array skips the quiz gracefully. Each question has `text` and an `answers` array; every answer has `label` and `reaction`. Ordinary questions can have multiple answers. Set `playfulNo: true`, `noLabel`, and a nonempty `taunts` array for a fleeing No button alongside the Yes answer. The two choices begin side by side. Choosing Yes shows the original reply with a brief heart burst, omitted for reduced motion. No stays still until the mouse comes within 32 pixels or a touch/press occurs; it never moves automatically or in response to scrolling. Taunts repeat in a loop; there is no attempt limit. Only Yes reveals the next-step button. Reduced-motion users get stationary teasing. Never put secrets or sensitive personal details in a public repository.
 
 The timer derives elapsed time from the current device clock every second and refreshes when the tab becomes visible. It shows completed days plus hours, minutes and seconds; reloading does not reset it. The explicit IST offset makes the start instant consistent across time zones.
 
@@ -33,10 +33,8 @@ Audio is stored locally in `assets/audio/` so playback does not depend on a thir
 
 ## Before the final share
 
-- Add the remaining questions and answer reactions.
-- Replace draft notes with three specific appreciations and the final personal letter.
 - Optionally add a photo or voice note that is suitable for public hosting.
-- Test the full flow on a phone, including back, skip, replay, keyboard operation and reduced motion.
+- Test the full flow on a phone, including back navigation, keyboard operation and reduced motion.
 - Check the live HTTPS URL and link preview.
 
 ## Credits
@@ -54,3 +52,5 @@ No lyric text is displayed. The fifth image is saved as `photo-05-upright.jpg` w
 ## Floral finale
 
 The old post-gallery notes button is replaced by the centered **One last thing, Chittuu… 💌** button. It appears only after the gallery and its music stop. Clicking it opens a standalone floral letter with a few small decorative flowers and a bunny, gentle entry motion, and a reduced-motion fallback. `finale.message` contains Rahul’s lightly polished personal message. The three song stanzas supplied by him are preserved word for word, including their line breaks, and styled in italics. Text is inserted with `textContent`, and decorative flowers are excluded from screen-reader output.
+
+The obsolete letter shortcut and its generic draft letter, appreciation cards, invitation and open-when pages have been removed. The only letter in the active flow is Rahul’s personal floral finale, opened after the gallery.
