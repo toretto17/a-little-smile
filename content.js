@@ -80,6 +80,12 @@ window.SMILE_CONTENT = {
     reveal: 'Story se kya hi hoga…',
     revealNote: 'I created this whole gallery for you. ❤️'
   },
+  finale: {
+    button: 'One last thing, Chittuu… 💌',
+    title: 'For you, Chittuu.',
+    // Rahul’s exact message will be added here when supplied.
+    message: []
+  },
   appreciations: [
     { title: 'A little confession', text: 'Making this for you has been a pretty lovely part of my day.' },
     { title: 'Bas aise hi', text: 'Special occasion ka wait kyun? A little extra love can turn up on an ordinary day too.' },

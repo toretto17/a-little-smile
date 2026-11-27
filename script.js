@@ -308,8 +308,31 @@ function render() {
     wrap.classList.add('photo-chapter');
     wrap.append(el('h1', 'A whole gallery, just for you.'));
     cleanups.push(window.SmileGallery.show(wrap, C.gallery, () => {
-      actions(wrap, button('A few little notes for you', () => go(2), true));
+      const finaleAction = el('div', undefined, 'actions finale-actions');
+      finaleAction.append(button(C.finale.button, () => go(10), true));
+      wrap.append(finaleAction);
     }));
+  } else if (scene === 10) {
+    document.getElementById('navigation').hidden = true;
+    wrap.classList.add('finale-chapter');
+    const flowers = el('div', undefined, 'finale-flowers');
+    flowers.setAttribute('aria-hidden', 'true');
+    ['🌷', '🌸', '🌼', '🌷'].forEach((flower, index) => {
+      const petal = el('span', flower, `finale-flower flower-${index}`);
+      flowers.append(petal);
+    });
+    const letter = el('article', undefined, 'finale-letter');
+    const seal = el('div', '💌', 'finale-seal'); seal.setAttribute('aria-hidden', 'true');
+    letter.append(seal, el('h1', C.finale.title));
+    if (C.finale.message.length) {
+      C.finale.message.forEach(paragraph => letter.append(el('p', paragraph)));
+      letter.append(el('p', `With love, ${C.from}`, 'signature'));
+    } else {
+      // Local draft only: the finale is not published until his message arrives.
+      letter.append(el('p', 'Your message will go here.', 'finale-placeholder'));
+    }
+    const bunny = el('div', '🐰 🌷', 'finale-bunny'); bunny.setAttribute('aria-hidden', 'true');
+    letter.append(bunny); wrap.append(flowers, letter);
   } else if (scene === 2) {
     title(wrap, 'Three small notes', 'A little extra love.', 'Tap a card. There is something waiting on the other side.');
     const cards = el('div', undefined, 'cards'); C.appreciations.forEach(item => { const b = button('', () => { const open = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!open)); b.lastChild.hidden = open; }); b.className = 'card'; b.setAttribute('aria-expanded','false'); const detail = el('p',item.text); detail.hidden = true; b.append(el('span',item.title),el('small','Tap to open'),detail); cards.append(b); }); wrap.append(cards); actions(wrap, button('There is a little more', next, true));
