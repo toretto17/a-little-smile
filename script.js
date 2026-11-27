@@ -325,7 +325,11 @@ function render() {
     const seal = el('div', '💌', 'finale-seal'); seal.setAttribute('aria-hidden', 'true');
     letter.append(seal, el('h1', C.finale.title));
     if (C.finale.message.length) {
-      C.finale.message.forEach(paragraph => letter.append(el('p', paragraph)));
+      C.finale.message.forEach(paragraph => {
+        const text = typeof paragraph === 'string' ? paragraph : paragraph.text;
+        const verse = typeof paragraph === 'object' && paragraph.verse;
+        letter.append(el('p', text, verse ? 'finale-verse' : undefined));
+      });
       letter.append(el('p', `With love, ${C.from}`, 'signature'));
     } else {
       // Local draft only: the finale is not published until his message arrives.

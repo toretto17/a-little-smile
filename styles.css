@@ -67,3 +67,5 @@
 @keyframes flower-sway{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(max-width:600px){.finale-chapter{padding:20px 8px 40px}.finale-letter{padding:30px 23px}.finale-letter p{font-size:18px;line-height:1.85}.finale-flower{font-size:25px}.flower-2{left:-5px}.flower-1{right:-5px}}
 @media(prefers-reduced-motion:reduce){.finale-letter,.finale-flower{animation:none}}
+
+.finale-letter .finale-verse{font-style:italic;line-height:1.8;border-left:2px solid #e4b3c7;padding-left:18px;margin:28px 0;color:#765064}

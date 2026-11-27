@@ -82,9 +82,32 @@ window.SMILE_CONTENT = {
   },
   finale: {
     button: 'One last thing, Chittuu… 💌',
-    title: 'For you, Chittuu.',
-    // Rahul’s exact message will be added here when supplied.
-    message: []
+    title: 'Dear Chittuu,',
+    // Lightly polished wording; the supplied song stanzas are unchanged.
+    message: [
+      "I hope you had a nice day today…",
+      "Maybe a little tiring, but hopefully not too bad.",
+      "I just wanted to make something that might make you smile, at least a little.",
+      "Because seeing you smile lights up my face and makes me even happier.",
+      "I know you love me, and sometimes it can be difficult to express. But heyyy… I got you.",
+      "You told me that sometimes I might be doing a little too much, and I think you might be right. I’m getting to know you much better now. And like I said, you already met me late, so I want to take care of you and love you in the best, most beautiful way I can.",
+      "Sometimes I might overflow a little with love or get carried away doing things for you. I hope you’ll bear with me through all of it.",
+      "Because I feel you deserve all the happiness and love in this life. We may be a bit far apart right now, but you’re always in my mind and in my heart—with that smiling face and that “hehehehe” laugh.",
+      "I hope this made you smile. I just wanted to tell you…",
+      {
+            "text": "Every night in my dreams,\nI see you, I feel you.\nThat is how I know you go on",
+            "verse": true
+      },
+      {
+            "text": "Far across the distance\nand spaces between us,\nyou have come to show you go on",
+            "verse": true
+      },
+      {
+            "text": "Near, far, wherever you are,\nI believe that the heart does go on.",
+            "verse": true
+      },
+      "Love you, Chittuu. Keep smiling. ❤️"
+]
   },
   appreciations: [
     { title: 'A little confession', text: 'Making this for you has been a pretty lovely part of my day.' },
