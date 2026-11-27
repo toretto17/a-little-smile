@@ -41,6 +41,32 @@ function addCounter(parent) {
   document.addEventListener('visibilitychange', update);
   cleanups.push(() => { clearInterval(interval); document.removeEventListener('visibilitychange', update); });
 }
+function celebrateYes(response, q, answer) {
+  response.replaceChildren();
+  response.className = 'reaction love-reveal';
+  response.hidden = false;
+  const heart = el('div', '♥', 'love-heart');
+  heart.setAttribute('aria-hidden', 'true');
+  response.append(heart, el('div', 'Okay, my heart just did a little happy dance.', 'eyebrow'),
+    el('h2', q.yesTitle || `You + me, ${C.name}. ❤️`),
+    el('p', answer.reaction),
+    el('p', 'Aur haan… making you smile is still my favourite part. ❤️', 'love-postscript'));
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const burst = el('div', undefined, 'heart-burst');
+  burst.setAttribute('aria-hidden', 'true');
+  for (let i = 0; i < 24; i++) {
+    const particle = el('span', i % 3 === 0 ? '♡' : '♥', 'heart-particle');
+    const angle = i * Math.PI * 2 / 24;
+    particle.style.setProperty('--x', `${Math.cos(angle) * (110 + i % 4 * 35)}px`);
+    particle.style.setProperty('--y', `${Math.sin(angle) * (100 + i % 5 * 25) - 90}px`);
+    particle.style.setProperty('--delay', `${i % 6 * 45}ms`);
+    particle.style.setProperty('--turn', `${i % 2 ? 28 : -28}deg`);
+    burst.append(particle);
+  }
+  response.append(burst);
+  const removeTimer = setTimeout(() => burst.remove(), 2200);
+  cleanups.push(() => { clearTimeout(removeTimer); burst.remove(); });
+}
 function addPlayfulNo(choices, yes, response, q) {
   let attempts = 0, lastAttempt = -Infinity, lastPointer = null, finished = false;
   const no = button(q.noLabel || 'No 🙄', event => { event.preventDefault(); escape(event); });
@@ -122,10 +148,19 @@ function render() {
       const q = C.questions[question];
       if (q.showCounter) addCounter(wrap);
       wrap.append(el('p', `${question + 1} of ${C.questions.length}`), el('h2', q.text));
-      const response = el('p', '', 'reaction'); response.setAttribute('role', 'status'); response.hidden = true;
+      const response = el('div', '', 'reaction'); response.setAttribute('role', 'status'); response.hidden = true;
       const choices = el('div', undefined, 'actions');
       const advance = button(question + 1 < C.questions.length ? 'Next little question' : 'Keep going', () => { if(question + 1 < C.questions.length) { history.push({scene, question}); question++; render(); } else next(); }, true); advance.hidden = true;
-      q.answers.forEach(a => choices.append(button(a.label, () => { response.textContent = a.reaction; response.hidden = false; advance.hidden = false; }, q.playfulNo)));
+      q.answers.forEach(a => choices.append(button(a.label, () => {
+        if (q.playfulNo) {
+          choices.hidden = true;
+          celebrateYes(response, q, a);
+          advance.textContent = question + 1 < C.questions.length ? 'One more little question ❤️' : 'There is more love waiting ❤️';
+        } else {
+          response.textContent = a.reaction; response.hidden = false;
+        }
+        advance.hidden = false;
+      }, q.playfulNo)));
       if (q.playfulNo) addPlayfulNo(choices, choices.firstChild, response, q);
       wrap.append(choices, response, advance);
     }
