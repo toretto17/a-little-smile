@@ -68,21 +68,43 @@ function addFinalAudio(parent, cues) {
   audio.hidden = true;
   parent.append(audio);
   let disposed = false;
-  function play(key) {
+  let cancelCompletion = () => {};
+  function play(key, onFinished) {
     if (disposed || !cues[key]) return;
+    cancelCompletion();
+    let finish = () => {};
+    if (onFinished) {
+      let done = false;
+      const deadline = setTimeout(() => finish(), 15000);
+      finish = () => {
+        if (done || disposed) return;
+        done = true;
+        clearTimeout(deadline);
+        audio.removeEventListener('ended', finish);
+        audio.removeEventListener('error', finish);
+        onFinished();
+      };
+      audio.addEventListener('ended', finish);
+      audio.addEventListener('error', finish);
+      cancelCompletion = () => {
+        done = true; clearTimeout(deadline);
+        audio.removeEventListener('ended', finish);
+        audio.removeEventListener('error', finish);
+      };
+    }
     audio.pause();
     audio.src = cues[key].src;
     audio.currentTime = 0;
     try {
       // Called synchronously from Last question or an answer click.
       const promise = audio.play();
-      if (promise && typeof promise.catch === 'function') promise.catch(() => {});
-    } catch (_) { /* Keep the quiz usable if a browser cannot play the cue. */ }
+      if (promise && typeof promise.catch === 'function') promise.catch(finish);
+    } catch (_) { finish(); }
   }
   const pauseWhenHidden = () => { if (document.hidden) audio.pause(); };
   document.addEventListener('visibilitychange', pauseWhenHidden);
   cleanups.push(() => {
-    disposed = true;
+    disposed = true; cancelCompletion();
     audio.pause(); audio.removeAttribute('src'); audio.load();
     document.removeEventListener('visibilitychange', pauseWhenHidden);
   });
@@ -172,6 +194,7 @@ function addPlayfulNo(choices, yes, response, q) {
 }
 function render() {
   cleanupScene();
+  if (scene < 6) window.SmileGallery.stop();
   app.replaceChildren();
   document.getElementById('back').hidden = !history.length;
   document.getElementById('skip').hidden = scene >= 4;
@@ -217,7 +240,11 @@ function render() {
           if (wonFinal) return;
           if (a.winner) {
             wonFinal = true;
-            finalAudio.play('win');
+            let soundFinished = false, effectsFinished = false;
+            const openNextChapter = () => { if (soundFinished && effectsFinished) go(6); };
+            finalAudio.play('win', () => { soundFinished = true; openNextChapter(); });
+            const celebrationTimer = setTimeout(() => { effectsFinished = true; openNextChapter(); }, 5600);
+            cleanups.push(() => clearTimeout(celebrationTimer));
             choices.hidden = true;
             celebrateRupees(response, a);
             advance.hidden = true;
@@ -254,6 +281,33 @@ function render() {
       wrap.append(choices, response, advance);
       if (finalAudio) finalAudio.play('intro');
     }
+  } else if (scene === 6) {
+    document.getElementById('navigation').hidden = true;
+    wrap.classList.add('chapter-teaser');
+    wrap.append(el('div', '✦', 'chapter-sparkle'), el('h1', C.gallery.teaser));
+    actions(wrap, button(C.gallery.invitation, () => {
+      if (!C.gallery.photos.length || !C.gallery.audioSrc) {
+        if (!wrap.querySelector('p')) wrap.append(el('p', 'The photos and music will be added here.'));
+        return;
+      }
+      window.SmileGallery.prepare(C.gallery);
+      go(7);
+    }, true));
+  } else if (scene === 7 || scene === 8) {
+    document.getElementById('navigation').hidden = true;
+    wrap.classList.add('gallery-introduction');
+    if (scene === 7) {
+      wrap.append(el('h1', 'I remembered.'), el('p', C.gallery.memory, 'memory-message'));
+    } else {
+      wrap.append(el('h1', C.gallery.reveal), el('p', C.gallery.revealNote, 'gallery-dedication'));
+    }
+    const nextChapter = setTimeout(() => go(scene === 7 ? 8 : 9), scene === 7 ? 4500 : 3500);
+    cleanups.push(() => clearTimeout(nextChapter));
+  } else if (scene === 9) {
+    document.getElementById('navigation').hidden = true;
+    wrap.classList.add('photo-chapter');
+    wrap.append(el('h1', 'A whole gallery, just for you.'));
+    cleanups.push(window.SmileGallery.show(wrap, C.gallery, () => go(2)));
   } else if (scene === 2) {
     title(wrap, 'Three small notes', 'A little extra love.', 'Tap a card. There is something waiting on the other side.');
     const cards = el('div', undefined, 'cards'); C.appreciations.forEach(item => { const b = button('', () => { const open = b.getAttribute('aria-expanded') === 'true'; b.setAttribute('aria-expanded', String(!open)); b.lastChild.hidden = open; }); b.className = 'card'; b.setAttribute('aria-expanded','false'); const detail = el('p',item.text); detail.hidden = true; b.append(el('span',item.title),el('small','Tap to open'),detail); cards.append(b); }); wrap.append(cards); actions(wrap, button('There is a little more', next, true));

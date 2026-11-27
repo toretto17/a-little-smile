@@ -20,3 +20,20 @@
 .rupee-note:nth-child(even){background:#f5d6a4;outline-color:#f5d6a4;border-color:#b78d4a;color:#775123}
 @keyframes rupee-fall{0%{transform:translate3d(0,-50px,0) rotate(0deg);opacity:0}8%{opacity:1}90%{opacity:1}100%{transform:translate3d(var(--drift),calc(100svh + 180px),0) rotate(var(--spin));opacity:0}}
 @media(prefers-reduced-motion:reduce){.rupee-rain{display:none}.rupee-note{animation:none}}
+
+/* A quiet new chapter after the game-show celebration. */
+.chapter-teaser,.gallery-introduction{min-height:65svh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.chapter-teaser h1,.gallery-introduction h1{font-size:clamp(38px,6vw,68px);max-width:800px}
+.chapter-sparkle{font-size:45px;color:#bb6a88}.chapter-teaser .actions{justify-content:center}
+.memory-message{padding:35px 28px;border:1px solid #e6c3d1;border-radius:24px;background:#fff8fb;box-shadow:0 20px 55px #a83f6409;font:clamp(22px,3.5vw,30px)/1.6 Georgia,serif;animation:chapter-in .8s ease-out}
+.gallery-dedication{font:clamp(23px,4vw,34px)/1.5 Georgia,serif;animation:chapter-in .8s ease-out}
+.photo-chapter{width:100%;max-width:920px;margin:25px auto}.photo-chapter h1{font-size:clamp(30px,4vw,44px);margin-bottom:25px}
+.gallery-stage{position:relative;isolation:isolate;overflow:hidden;background:#271d25;border-radius:24px;min-height:380px;height:70svh;max-height:800px;box-shadow:0 22px 70px #462b4520}
+.gallery-backdrop{position:absolute;inset:-5%;width:110%;height:110%;object-fit:cover;filter:blur(30px) brightness(.5);z-index:-1}
+.gallery-frame{width:100%;height:100%;margin:0;padding:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.gallery-photo{display:block;min-height:0;width:100%;height:100%;object-fit:contain;border-radius:10px}.gallery-photo.is-arriving{animation:photo-arrive .8s ease-out}
+.gallery-caption{color:#fff;font:italic 20px/1.4 Georgia,serif;text-align:center}.gallery-position{font-size:14px;color:#785d73;margin-top:15px!important}
+@keyframes chapter-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes photo-arrive{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:scale(1)}}
+@media(max-width:600px){.gallery-stage{height:68svh;min-height:300px;border-radius:18px}.gallery-frame{padding:12px}.photo-chapter h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){.memory-message,.gallery-dedication,.gallery-photo.is-arriving{animation:none}}

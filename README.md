@@ -42,3 +42,11 @@ Audio is stored locally in `assets/audio/` so playback does not depend on a thir
 ## Credits
 
 Puppy imagery reused from https://github.com/toretto17/birthday-surprise. Its README attributes puppy photographs to Haberdoedas on Unsplash: https://unsplash.com/photos/a-cute-golden-retriever-puppy-looking-up-AAwWi6ZB6-I and https://unsplash.com/photos/close-up-of-a-golden-retriever-puppy-looking-up-PfF3_rH3AaI . Original source documentation contains differing historical crop descriptions; retained images are the existing repo assets.
+
+## Gallery chapter (prepared locally, waiting for supplied media)
+
+After the win audio ends and the note shower finishes, the journey opens “Picture abhi baaki hai, meri Chittuuu…” with “Aage badhein?”. That click prepares audio, followed by a 4.5-second memory card and a 3.5-second dedication before the photo sequence. Add the supplied photos in order and the supplied music clip under `gallery` in `content.js`; no personal photos or gallery music have been supplied yet. The public v10 site remains unchanged while this chapter is incomplete.
+
+Photos use `object-fit: contain`, with a blurred copy filling the backdrop. Slides hold for 4.5 seconds each, pause while the tab is hidden, and continue into the appreciation cards when complete. The uploaded music clip plays during the photos and loops only when needed to cover a longer gallery. Audio starts after the messages using a context activated by the Aage button. An empty-media guard prevents the unconfigured gallery from opening. All timers and audio resources are cleaned up on navigation.
+
+Requested music identified as *Alfaaz*, Hamza Malik & Zain Zohaib. Official visualiser reference: https://www.youtube.com/watch?v=cQq6iLF66Gc . Use a supplied audio clip for a clean photo-only presentation, or an official embedded player; do not import an unprovided extended song excerpt.

@@ -60,6 +60,19 @@ window.SMILE_CONTENT = {
       { label: 'Chal bc… 😂', alternateAudio: true, reaction: 'Achha ji… ab toh background mein gaana bajega. 😂' }
     ]
   }],
+  gallery: {
+    // Add the supplied photos in display order, then the supplied audio clip.
+    // Photo shape: { src: 'assets/gallery/photo-01.jpg', alt: 'Description', caption: '' }
+    photos: [],
+    audioSrc: null,
+    songTitle: 'Alfaaz — Hamza Malik & Zain Zohaib',
+    secondsPerPhoto: 4.5,
+    teaser: 'Picture abhi baaki hai, meri Chittuuu…',
+    invitation: 'Aage badhein?',
+    memory: 'I remember you once told me to put your story on this song… so here’s a little something for you.',
+    reveal: 'Story se kya hi hoga…',
+    revealNote: 'I created this whole gallery for you. ❤️'
+  },
   appreciations: [
     { title: 'A little confession', text: 'Making this for you has been a pretty lovely part of my day.' },
     { title: 'Bas aise hi', text: 'Special occasion ka wait kyun? A little extra love can turn up on an ordinary day too.' },
