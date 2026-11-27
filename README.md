@@ -22,7 +22,7 @@ Enable GitHub Pages from branch `main`, folder `/`. Expected address: https://to
 
 ## Final question audio
 
-After question 3, **Last question** reveals question 4 and starts its announcement in the same click. The admission answer plays the seven-crore celebration and shows a stylized rupee-note shower; the alternate answer plays a short song excerpt and keeps the options available. Mute/replay controls and playback-error text keep the quiz usable if a browser blocks sound. Only one cue plays at a time; leaving the scene stops it. Reduced-motion users see the prize card without falling notes.
+After question 3, **Last question** reveals question 4 and starts its announcement in the same click. The heading is “Last question for the day”. The admission answer plays the seven-crore celebration, shows a stylized rupee-note shower, and hides answer/navigation buttons for a clean winning screen; the alternate answer plays a short song excerpt and keeps the options available. Audio starts from question/answer clicks with no visible sound buttons, player, or playback labels; if blocked, the quiz still works. The top brand/header and bottom scene label are omitted. Only one cue plays at a time; leaving the scene stops it. Reduced-motion users see the prize card without falling notes.
 
 Sources (downloaded 27 November 2026; community-uploaded clips, not verified official masters):
 - Announcement, 5.47 seconds: https://www.myinstants.com/en/instant/kbc-question-60314/

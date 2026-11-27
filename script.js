@@ -4,7 +4,6 @@ const app = document.getElementById('app');
 let scene = 0, question = 0, history = [];
 let cleanups = [];
 function cleanupScene() { cleanups.forEach(cleanup => cleanup()); cleanups = []; }
-const stages = ['A tiny delivery', 'A little detour', 'Little notes', 'A little invitation', 'Your letter', 'Keep these'];
 function el(tag, text, className) { const node = document.createElement(tag); if (text !== undefined) node.textContent = text; if (className) node.className = className; return node; }
 function button(label, action, primary = false) { const b = el('button', label, primary ? 'primary' : ''); b.type = 'button'; b.addEventListener('click', action); return b; }
 function title(parent, eyebrow, heading, body) { parent.append(el('div', eyebrow, 'eyebrow'), el('h1', heading)); if (body) parent.append(el('p', body)); }
@@ -61,54 +60,29 @@ function celebrateYes(response, q, answer) {
   const removeTimer = setTimeout(() => burst.remove(), 2200);
   cleanups.push(() => { clearTimeout(removeTimer); burst.remove(); });
 }
-let quizSoundMuted = false;
 function addFinalAudio(parent, cues) {
   const audio = el('audio');
   audio.preload = 'auto';
   audio.volume = 0.8;
-  audio.muted = quizSoundMuted;
-  const controls = el('div', undefined, 'quiz-audio-controls');
-  const status = el('span', '', 'audio-status');
-  status.setAttribute('role', 'status');
-  let currentCue = 'intro', generation = 0, disposed = false;
-  const replay = button('Replay sound', () => play(currentCue));
-  const mute = button(quizSoundMuted ? 'Unmute sound' : 'Mute sound', () => {
-    quizSoundMuted = !quizSoundMuted;
-    audio.muted = quizSoundMuted;
-    mute.textContent = quizSoundMuted ? 'Unmute sound' : 'Mute sound';
-    mute.setAttribute('aria-pressed', String(quizSoundMuted));
-  });
-  mute.setAttribute('aria-pressed', String(quizSoundMuted));
-  controls.append(mute, replay, status);
-  parent.append(audio, controls);
+  audio.controls = false;
+  audio.hidden = true;
+  parent.append(audio);
+  let disposed = false;
   function play(key) {
-    if (disposed) return;
-    const cue = cues[key];
-    if (!cue) return;
-    currentCue = key;
-    const request = ++generation;
+    if (disposed || !cues[key]) return;
     audio.pause();
-    audio.src = cue.src;
+    audio.src = cues[key].src;
     audio.currentTime = 0;
-    status.textContent = 'Loading sound…';
     try {
-      // Invoked within the Last question or answer click, preserving activation.
+      // Called synchronously from Last question or an answer click.
       const promise = audio.play();
-      if (promise && typeof promise.then === 'function') promise.then(() => {
-        if (!disposed && request === generation) status.textContent = cue.label;
-      }).catch(() => {
-        if (!disposed && request === generation) status.textContent = 'Sound didn’t play. Tap Replay sound to try again.';
-      });
-    } catch (_) {
-      if (!disposed) status.textContent = 'Sound didn’t play. Tap Replay sound to try again.';
-    }
+      if (promise && typeof promise.catch === 'function') promise.catch(() => {});
+    } catch (_) { /* Keep the quiz usable if a browser cannot play the cue. */ }
   }
-  audio.addEventListener('ended', () => { if (!disposed) status.textContent = 'Tap Replay sound to hear it again.'; });
-  audio.addEventListener('error', () => { if (!disposed) status.textContent = 'Sound unavailable. You can still play the quiz.'; });
   const pauseWhenHidden = () => { if (document.hidden) audio.pause(); };
   document.addEventListener('visibilitychange', pauseWhenHidden);
   cleanups.push(() => {
-    disposed = true; generation++;
+    disposed = true;
     audio.pause(); audio.removeAttribute('src'); audio.load();
     document.removeEventListener('visibilitychange', pauseWhenHidden);
   });
@@ -202,7 +176,7 @@ function render() {
   app.replaceChildren();
   document.getElementById('back').hidden = !history.length;
   document.getElementById('skip').hidden = scene >= 4;
-  document.getElementById('progress').textContent = stages[scene];
+  document.getElementById('navigation').hidden = false;
   const wrap = el('section', undefined, scene === 0 ? 'hero' : 'center');
   if (scene === 0) {
     const copy = el('div'); title(copy, 'A very important delivery', `Hey, ${C.name}.`, 'No occasion. No big reason. Bas, a little something to make your day sweeter.');
@@ -210,13 +184,16 @@ function render() {
     const photo = el('div', undefined, 'photo'); const image = el('img'); image.src = 'assets/puppy-ask-sq-1200.jpg'; image.alt = 'A golden retriever puppy looking up, ready to deliver your surprise'; image.width = 1200; image.height = 1200;
     photo.append(image, el('p', '“I brought something just for you.”', 'caption')); wrap.append(copy, photo);
   } else if (scene === 1) {
-    title(wrap, 'Bas do minute, madam', 'A tiny detour to a smile.', C.questions.length ? 'A few questions from me. Every answer gets a little love.' : 'Your personal questions are coming soon. For now, the puppy has approved a direct route to the nice bits.');
+    if (C.questions[question]?.finalRound) {
+      wrap.append(el('h1', 'Last question for the day'));
+    } else {
+      title(wrap, 'Bas do minute, madam', 'A few questions for you.', C.questions.length ? 'A few questions from me. Every answer gets a little love.' : 'Your personal questions are coming soon. For now, the puppy has approved a direct route to the nice bits.');
+    }
     if (!C.questions.length) actions(wrap, button('Show me the nice bits', next, true));
     else {
       const q = C.questions[question];
       if (q.finalRound) {
         wrap.classList.add('final-round');
-        wrap.querySelector('h1').textContent = 'Saat crore ka sawaal. 🎤';
       }
       if (q.showCounter) addCounter(wrap);
       wrap.append(el('p', `${question + 1} of ${C.questions.length}`), el('h2', q.text));
@@ -244,8 +221,8 @@ function render() {
             finalAudio.play('win');
             choices.hidden = true;
             celebrateRupees(response, a);
-            advance.textContent = 'A little something after your big win';
-            advance.hidden = false;
+            advance.hidden = true;
+            document.getElementById('navigation').hidden = true;
           } else {
             finalAudio.play('alternate');
             response.textContent = a.reaction;
@@ -298,5 +275,4 @@ function render() {
 }
 document.getElementById('back').addEventListener('click',()=>{const previous=history.pop(); if(previous){scene=previous.scene;question=previous.question;render();}});
 document.getElementById('skip').addEventListener('click',()=>go(4));
-document.getElementById('home').addEventListener('click',event=>{event.preventDefault();if(scene!==0)go(0);});
 render();
