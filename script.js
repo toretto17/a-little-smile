@@ -43,7 +43,7 @@ function addCounter(parent) {
 }
 function addPlayfulNo(choices, yes, response, q) {
   let attempts = 0, lastAttempt = -Infinity, lastPointer = null, finished = false;
-  const no = button(q.noLabel || 'No 🙄', event => { event.preventDefault(); if (event.detail === 0) escape(event); });
+  const no = button(q.noLabel || 'No 🙄', event => { event.preventDefault(); escape(event); });
   no.className = 'runaway-no';
   choices.classList.add('playful-choices');
   choices.append(no);
@@ -70,14 +70,14 @@ function addPlayfulNo(choices, yes, response, q) {
     if (finished || no.hidden) return;
     if (event) event.preventDefault();
     const now = performance.now();
-    if (now - lastAttempt < 450) return;
+    if (now - lastAttempt < 450) {
+      if (!reducedMotion) relocate(lastPointer);
+      return;
+    }
     lastAttempt = now;
     attempts++;
     response.hidden = false;
-    response.textContent = q.taunts[Math.min(attempts - 1, q.taunts.length - 1)];
-    if (attempts >= q.taunts.length) {
-      no.hidden = true; yes.classList.add('yes-wins'); yes.focus({ preventScroll: true }); return;
-    }
+    response.textContent = q.taunts[(attempts - 1) % q.taunts.length];
     if (!reducedMotion) relocate(event && Number.isFinite(event.clientX) ? { x: event.clientX, y: event.clientY } : lastPointer);
   }
   no.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') escape(event); });
@@ -91,9 +91,17 @@ function addPlayfulNo(choices, yes, response, q) {
     if (Math.hypot(event.clientX - rect.left - rect.width / 2, event.clientY - rect.top - rect.height / 2) < 90) escape(event);
   });
   const resize = () => { if (!no.hidden && attempts && !reducedMotion) relocate(lastPointer); };
+  // Keep floating for as long as this question is open. Only Yes stops it.
+  const floatTimer = reducedMotion ? null : setInterval(() => {
+    if (!finished && !no.hidden) relocate(lastPointer);
+  }, 1400);
+  cleanups.push(() => { if (floatTimer !== null) clearInterval(floatTimer); });
   window.addEventListener('resize', resize);
   cleanups.push(() => window.removeEventListener('resize', resize));
-  yes.addEventListener('click', () => { finished = true; no.hidden = true; });
+  yes.addEventListener('click', () => {
+    finished = true; no.hidden = true;
+    if (floatTimer !== null) clearInterval(floatTimer);
+  });
 }
 function render() {
   cleanupScene();

@@ -16,8 +16,8 @@ window.SMILE_CONTENT = {
       'It has places to be, apparently. 😂',
       'Bas thoda sa aur cardio! 🏃',
       'This button takes its escape plan very seriously. 😏',
-      'Okay, it is getting tired now… 😂',
-      'Bas, No ne haar maan li. Ab aapki baari! 😌❤️'
+      'Still running. Iske paas unlimited energy hai! 😂',
+      'Yeh No kabhi haath nahi aayega, madam! 😌❤️'
     ]
   }],
   appreciations: [
