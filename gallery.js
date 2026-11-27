@@ -67,23 +67,12 @@ window.SmileGallery = (() => {
     let disposed = false, index = 0, timer = null, remaining = config.secondsPerPhoto * 1000;
     let deadline = 0, animFrame = null, completed = false, started = false;
     const collection = element('div', undefined, 'gallery-collection');
-    const lyric = element('p', config.lyrics?.[0]?.text || '', 'gallery-lyric');
-    lyric.setAttribute('role', 'status');
-    lyric.hidden = !lyric.textContent;
-    parent.append(lyric, collection);
-    let lyricTimer = null, audioStartedAt = 0, followReveal = true;
+    parent.append(collection);
+    let followReveal = true;
     const stopFollowing = () => { followReveal = false; };
     collection.addEventListener('wheel', stopFollowing, { passive: true });
     collection.addEventListener('touchstart', stopFollowing, { passive: true });
-    function updateLyric() {
-      if (!config.lyrics?.length || disposed) return;
-      const elapsed = current?.player?.getCurrentTime ? current.player.getCurrentTime() - config.youtube.startSeconds
-        : current?.context ? current.context.currentTime - audioStartedAt : index * config.secondsPerPhoto;
-      let active = config.lyrics[0];
-      for (const line of config.lyrics) { if (line.atSeconds <= elapsed) active = line; }
-      if (active && lyric.textContent !== active.text) lyric.textContent = active.text;
-    }
-    let preloaded = null;
+    let preloaded = null, cleanPlayerTap = () => {};
     function preload(indexToLoad) {
       const photo = config.photos[indexToLoad];
       if (!photo) return null;
@@ -119,7 +108,6 @@ window.SmileGallery = (() => {
         });
       }
       preloaded = preload(index + 1);
-      updateLyric();
     }
     function advance() {
       timer = null;
@@ -144,9 +132,13 @@ window.SmileGallery = (() => {
     async function startOfficialPlayer() {
       const box = element('div', undefined, 'gallery-song');
       const host = element('div');
-      const hint = element('p', 'Starting your song…', 'gallery-music-hint');
+      box.setAttribute('aria-hidden', 'true');
+      const hint = element('p', '', 'gallery-music-hint');
       hint.setAttribute('role', 'status');
-      box.append(host, hint); parent.append(box);
+      box.append(host); parent.append(hint, box);
+      const retryMusic = () => { if (!started && !disposed && current?.player) current.player.playVideo(); };
+      parent.addEventListener('click', retryMusic);
+      cleanPlayerTap = () => parent.removeEventListener('click', retryMusic);
       if (current) current.playerBox = box;
       const YT = await (current?.youtube || loadYouTube().catch(() => null));
       if (disposed || current?.stopped) return;
@@ -155,9 +147,6 @@ window.SmileGallery = (() => {
         if (failed || disposed) return;
         failed = true;
         hint.textContent = 'The song couldn’t load here. You can still enjoy the photos.';
-        const link = element('a', 'Listen to Alfaaz');
-        link.href = `https://www.youtube.com/watch?v=${config.youtube.videoId}&t=${Math.floor(config.youtube.startSeconds)}s`;
-        link.target = '_blank'; link.rel = 'noopener noreferrer'; box.append(link);
         started = true; schedule();
       };
       if (!YT) { fallback(); return; }
@@ -168,6 +157,8 @@ window.SmileGallery = (() => {
           events: {
             onReady: event => {
               if (disposed) return;
+              const frame = event.target.getIframe?.();
+              if (frame) { frame.tabIndex = -1; frame.setAttribute('aria-hidden', 'true'); }
               event.target.seekTo(config.youtube.startSeconds, true);
               event.target.playVideo();
             },
@@ -175,10 +166,10 @@ window.SmileGallery = (() => {
               if (disposed) return;
               if (event.data === 1) {
                 hint.textContent = '';
-                started = true; updateLyric(); schedule();
+                started = true; schedule();
               } else if (event.data === 2 || event.data === 3) pauseSlides();
             },
-            onAutoplayBlocked: () => { if (!disposed) hint.textContent = 'Tap the song to begin your gallery.'; },
+            onAutoplayBlocked: () => { if (!disposed) hint.textContent = 'Tap a photo to start the music.'; },
             onError: () => { if (!disposed) fallback(); }
           }
         });
@@ -203,7 +194,6 @@ window.SmileGallery = (() => {
           current.source.loop = config.photos.length * config.secondsPerPhoto > buffer.duration;
           const volume = current.context.createGain(); volume.gain.value = 0.65;
           current.source.connect(volume); volume.connect(current.context.destination);
-          audioStartedAt = current.context.currentTime;
           current.source.start();
         } catch (_) { /* The photos remain available without sound. */ }
       }
@@ -212,14 +202,13 @@ window.SmileGallery = (() => {
       display(); schedule();
     }
     document.addEventListener('visibilitychange', visibility);
-    if (config.lyrics?.length > 1) lyricTimer = setInterval(updateLyric, 250);
     begin();
     return () => {
       disposed = true;
       if (timer !== null) clearTimeout(timer);
       if (animFrame !== null) cancelAnimationFrame(animFrame);
-      if (lyricTimer !== null) clearInterval(lyricTimer);
       document.removeEventListener('visibilitychange', visibility);
+      cleanPlayerTap();
       preloaded = null;
       collection.removeEventListener('wheel', stopFollowing);
       collection.removeEventListener('touchstart', stopFollowing);

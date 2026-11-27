@@ -68,12 +68,10 @@ window.SMILE_CONTENT = {
       { src: 'assets/gallery/photo-02.jpg', alt: 'A smile beneath colourful lights' },
       { src: 'assets/gallery/photo-03.jpg', alt: 'A full-length portrait with a bright smile' },
       { src: 'assets/gallery/photo-04.jpg', alt: 'A smiling moment from a video call together' },
-      { src: 'assets/gallery/photo-05.jpg', alt: 'A candid smile against the evening sky' }
+      { src: 'assets/gallery/photo-05-upright.jpg', alt: 'A candid smile against the evening sky' }
     ],
     audioSrc: null,
     youtube: { videoId: 'Vug4YLiIsaU', startSeconds: 48.52 },
-    // Additional lyric text must be supplied by Rahul before adding it here.
-    lyrics: [{ atSeconds: 0, text: 'Unki tareef mein kahein kya…' }],
     songTitle: 'Alfaaz — Hamza Malik & Zain Zohaib',
     secondsPerPhoto: 4.5,
     teaser: 'Picture abhi baaki hai, meri Chittuuu…',
