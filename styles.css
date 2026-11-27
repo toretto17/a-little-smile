@@ -4,3 +4,5 @@
 @media(max-width:420px){.together-counter{gap:6px}.counter-cell{padding:14px 3px}.counter-cell span{font-size:13px}}
 
 .stationary-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:600px;margin:25px auto}.stationary-choices button{width:100%;min-height:64px;font-size:clamp(14px,3.4vw,17px);padding:12px 10px;line-height:1.4}.stationary-choices button:hover{transform:none}.question-subtext{font-style:italic;color:#785d73}
+
+.reaction .answer-followup{margin:16px auto 0;padding-top:14px;border-top:1px solid #d7b5c2}

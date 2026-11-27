@@ -37,6 +37,14 @@ window.SMILE_CONTENT = {
         'Ek trial cuddle toh banta hai, madam. 🤗'
       ] }
     ]
+  }, {
+    text: 'Agar main abhi tumhare saamne aa jaun, what would you do first? 👀',
+    stationaryChoices: true,
+    answers: [
+      { label: 'Seedha hug karungi 🤗', reaction: 'Bas, aise hi hold karke rehna… I want to hold you a little longer. 🤗' },
+      { label: 'Pehle tumhari taang kheenchungi 😂', reaction: 'Haan, woh toh expected tha. Tum yeh mauka thodi chhodogi! 😂',
+        followUp: 'Taang kheenchne ke baad hug toh milega na? 🙄🤗', followUpDelay: 8000 }
+    ]
   }],
   appreciations: [
     { title: 'A little confession', text: 'Making this for you has been a pretty lovely part of my day.' },

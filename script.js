@@ -147,9 +147,16 @@ function render() {
       const choices = el('div', undefined, 'actions');
       const advance = button(question + 1 < C.questions.length ? 'Next little question' : 'Keep going', () => { if(question + 1 < C.questions.length) { history.push({scene, question}); question++; render(); } else next(); }, true); advance.hidden = true;
       if (q.stationaryChoices) choices.classList.add('stationary-choices');
+      let followUpTimer = null;
+      const cancelFollowUp = () => {
+        if (followUpTimer !== null) clearTimeout(followUpTimer);
+        followUpTimer = null;
+      };
+      cleanups.push(cancelFollowUp);
       q.answers.forEach(a => {
         let reactionIndex = 0;
         choices.append(button(a.label, () => {
+        cancelFollowUp();
         if (a.stayOnQuestion) {
           response.textContent = a.reactions[reactionIndex % a.reactions.length];
           reactionIndex++;
@@ -161,6 +168,12 @@ function render() {
           celebrateYes(response, q, a);
         } else {
           response.textContent = a.reaction; response.hidden = false;
+        }
+        if (a.followUp) {
+          followUpTimer = setTimeout(() => {
+            response.append(el('p', a.followUp, 'answer-followup'));
+            followUpTimer = null;
+          }, a.followUpDelay || 8000);
         }
         advance.hidden = false;
       }, q.playfulNo || (q.stationaryChoices && !a.stayOnQuestion)));
