@@ -142,10 +142,20 @@ function render() {
       const q = C.questions[question];
       if (q.showCounter) addCounter(wrap);
       wrap.append(el('p', `${question + 1} of ${C.questions.length}`), el('h2', q.text));
+      if (q.subtext) wrap.append(el('p', q.subtext, 'question-subtext'));
       const response = el('div', '', 'reaction'); response.setAttribute('role', 'status'); response.hidden = true;
       const choices = el('div', undefined, 'actions');
       const advance = button(question + 1 < C.questions.length ? 'Next little question' : 'Keep going', () => { if(question + 1 < C.questions.length) { history.push({scene, question}); question++; render(); } else next(); }, true); advance.hidden = true;
-      q.answers.forEach(a => choices.append(button(a.label, () => {
+      if (q.stationaryChoices) choices.classList.add('stationary-choices');
+      q.answers.forEach(a => {
+        let reactionIndex = 0;
+        choices.append(button(a.label, () => {
+        if (a.stayOnQuestion) {
+          response.textContent = a.reactions[reactionIndex % a.reactions.length];
+          reactionIndex++;
+          response.hidden = false;
+          return;
+        }
         if (q.playfulNo) {
           choices.hidden = true;
           celebrateYes(response, q, a);
@@ -153,7 +163,8 @@ function render() {
           response.textContent = a.reaction; response.hidden = false;
         }
         advance.hidden = false;
-      }, q.playfulNo)));
+      }, q.playfulNo || (q.stationaryChoices && !a.stayOnQuestion)));
+      });
       if (q.playfulNo) addPlayfulNo(choices, choices.firstChild, response, q);
       wrap.append(choices, response, advance);
     }

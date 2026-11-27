@@ -19,6 +19,24 @@ window.SMILE_CONTENT = {
       'Still running. Iske paas unlimited energy hai! 😂',
       'Yeh No kabhi haath nahi aayega, madam! 😌❤️'
     ]
+  }, {
+    text: 'If I turned into a cute little teddy bear, would you hold me close and cuddle me to sleep? 🧸🥺',
+    subtext: 'Because I miss cuddling with you… 😔',
+    stationaryChoices: true,
+    answers: [
+      { label: 'Hell yes! Come here 🧸🤗', reaction: 'Bas, phir decided. Main tumhara teddy bear, aur meri favourite jagah tumhari baahon mein. 🧸❤️' },
+      { label: 'I don’t like teddy bears 🙄', stayOnQuestion: true, reactions: [
+        'Yaar, itne bhi bure nahi hote teddy bears… 🧸🥺',
+        'Aapko meri yaad nahi aati kya? 🥺',
+        'Ghrot bharke distance kam kar denge dont worry 🤗',
+        'I want to hold you, babyyy. 🤗',
+        'Pakka, I won’t irritate you… bas thoda sa cuddle karunga. 🤏😌',
+        'Itna sa teddy hoon, thodi si jagah toh de do. 🧸',
+        'Achha, tum so jaana. Main chup-chaap paas rahunga. 😴',
+        'Teddy ko reject kar diya? Bechara interview ke liye taiyaar hoke aaya tha. 🧸😂',
+        'Ek trial cuddle toh banta hai, madam. 🤗'
+      ] }
+    ]
   }],
   appreciations: [
     { title: 'A little confession', text: 'Making this for you has been a pretty lovely part of my day.' },
